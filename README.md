@@ -6,6 +6,10 @@
 
 ## 跑起来
 
+**在线直接看：https://aweiweiwe.github.io/lvju-zhangben-demo/**
+
+本地运行（不需要安装任何东西）：
+
 ```bash
 # 方式一：直接双击
 open index.html
@@ -14,7 +18,7 @@ open index.html
 python3 -m http.server 8000
 ```
 
-无框架、无构建、无 `fetch`，数据全部内联在 `js/data.js`。断网可演示不依赖任何服务端。
+无框架、无构建、无 `fetch`，数据全部内联在 `js/data.js`。断网可演示，不依赖任何服务端。
 
 ## 两个页签
 
