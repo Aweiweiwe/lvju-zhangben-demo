@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅居账本 · 这笔钱能住多久，今天怎么过</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>旅居账本</h1>
+    <span class="tag">官渡 · 呈贡 · 主城老区</span>
+  </div>
+  <p class="claim">先算这笔钱能住多久，<br>再用省下的钱，决定今天怎么过。</p>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="stay">怎么住</button>
+    <button class="tab" data-tab="day">怎么过</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ TAB 1 怎么住 ============ -->
+  <section class="view" id="view-stay">
+
+    <div class="panel cond">
+      <div class="cond-row">
+        <div class="field">
+          <span class="field-label">几个人</span>
+          <div class="seg" id="segPeople" data-field="people"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">几月来</span>
+          <select id="month"></select>
+        </div>
+        <div class="field">
+          <span class="field-label">住多久</span>
+          <div class="seg" id="segDays" data-field="days"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">吃饭</span>
+          <div class="seg" id="segCooking" data-field="cooking"></div>
+        </div>
+        <div class="field field-more">
+          <button class="more-toggle" id="moreToggle">更多 4 项</button>
+        </div>
+      </div>
+
+      <div class="cond-more" id="condMore" hidden>
+        <div class="field">
+          <span class="field-label">房型</span>
+          <div class="seg" id="segRoom" data-field="room"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">住宿方式</span>
+          <div class="seg" id="segLodging" data-field="lodging"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">慢病备药</span>
+          <div class="seg" id="segChronic" data-field="chronic"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">天天进主城</span>
+          <div class="seg" id="segCommute" data-field="commute"></div>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div class="slider-block">
+          <div class="slider-head">
+            <span>总预算（不是每月）</span>
+            <strong id="budgetLabel">¥11,000</strong>
+          </div>
+          <input type="range" id="budget" min="500" max="60000" step="100" value="11000">
+          <div class="ticks"><span>¥500 · 穷游</span><span>¥11,000</span><span>¥60,000</span></div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-head">
+            <span>想住多久</span>
+            <strong id="daysLabel">60 天</strong>
+          </div>
+          <input type="range" id="days" min="3" max="365" step="1" value="60">
+          <p class="need" id="needLine"></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="conclusion" id="conclusion"></p>
+
+    <div class="cards" id="cards"></div>
+
+    <section class="panel region-detail" id="regionDetail"></section>
+
+    <section class="panel plan" id="planPanel"></section>
+
+    <section class="panel detail" id="detailPanel">
+      <div class="folds">
+        <button class="fold-btn" data-fold="bd">成本明细与数据来源</button>
+        <button class="fold-btn" data-fold="bt">回测 · 我们算得准不准</button>
+      </div>
+      <div class="fold-body" id="fold-bd" hidden></div>
+      <div class="fold-body" id="fold-bt" hidden></div>
+    </section>
+  </section>
+
+  <!-- ============ TAB 2 怎么过 ============ -->
+  <section class="view" id="view-day" hidden>
+
+    <div class="context" id="dayContext"></div>
+
+    <div class="panel">
+      <div class="chips" id="dayChips"></div>
+      <p class="chip-hint" id="chipHint"></p>
+    </div>
+
+    <div id="daySolution"></div>
+
+    <section class="panel log" id="dayLog"></section>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>数据来源：公开挂牌 / 政策原文 / 本地实采 / 地图与点评</span>
+  <span>不推荐你去哪，只告诉你住得住不起、剩下的钱能换什么</span>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
